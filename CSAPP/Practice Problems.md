@@ -1343,3 +1343,30 @@ My answer is different from that in the textbook, but it is correct.
 B. If the speedup is $5\over3$, the time should be the $3\over5$ of the old one. 
 
 $25 \times {3\over5} = 15$. Since there are 1000 km where the speed limit is still 100 km/h, it needs 1000 / 100 = 10 hours. Thus, there are only 5 hours for the 1500 km of road, which means the speed is 1500 / 5 = 300 km/h. It is pretty fast for a truck. 
+
+## Chapter 6
+
+### Practice Problem 6.1
+
+Do note that it asks to minimise the max(br, bc). As an illustration, to minimise max(16, 4), we need a sqaure: (8, 8). 
+
+| Organisation | r    | c    | br   | bc   | max(br, bc) |
+| ------------ | ---- | ---- | ---- | ---- | ----------- |
+| 16 x 1       | 4    | 4    | 2    | 2    | 2           |
+| 16 x 4       | 8    | 8    | 3    | 3    | 3           |
+| 128 x 8      | 32   | 32   | 5    | 5    | 5           |
+| 512 x 4      | 32   | 64   | 5    | 6    | 6           |
+| 1024 x 4     | 64   | 64   | 6    | 6    | 6           |
+
+My answer is wrong. The reason is that `16 x 1` is `d x w` in which `w` represents DRAM cells and can note be decomposed. 
+
+The correct one is as follows: 
+
+| Organisation | r    | c    | b_r  | b_c  | max(b_r, b_c) |
+| ------------ | ---- | ---- | ---- | ---- | ------------- |
+| 16 × 1       | 4    | 4    | 2    | 2    | 2             |
+| 16 × 4       | 4    | 4    | 2    | 2    | 2             |
+| 128 × 8      | 16   | 8    | 4    | 3    | 4             |
+| 512 × 4      | 32   | 16   | 5    | 4    | 5             |
+| 1024 × 4     | 32   | 32   | 5    | 5    | 5             |
+

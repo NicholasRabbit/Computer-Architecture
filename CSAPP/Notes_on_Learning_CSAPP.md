@@ -2455,6 +2455,18 @@ VTUNE  and VALGRIND are more sophisticated profilers besides GPROF.
 
 RAM(Random-Access Memory) is categorised as Static RAM and Dynamic RAM. The former is used in cache and the latter is used in main memory and frame buffer of graphic system. See Figure 6.2. 
 
+###### Static RAM
+
+(1) Static RAM is stable as long as it is kept charged. 
+
+(2) SRAM is used for cache memories, not only is it used on the CPU chip, but also used off it. Namely, SRAM is used outside of the CPU chip for cache. 
+
+###### Dynamic RAM
+
+(1) Milliseconds ($10^{-3}$) versus Nanoseconds ($10^{-9}$)
+
+Note that any leakage of current may cause a DRAM cell to lose charge within a time period of around 10 to 1000 milliseconds. However, a CPU operates with clock cycles measured with nanoseconds so that the retention, 10 to 1000 milliseconds,  is enough. Besides, the DRAM is periodically refreshed and can be corrected if some bits are incorrect. 
+
 ###### Conventional DRAMs
 
 **(1) Supercell and cell:** 
@@ -2463,13 +2475,15 @@ RAM(Random-Access Memory) is categorised as Static RAM and Dynamic RAM. The form
 
 ![1784839787894](note-images/1784839787894.png)
 
+Note that for `d x w`, for example `16 x 8`, the `w` is the smallest granularity. It is the "supercell" in the figure. There are different from `c x d`. 
+
 1.2) Why does it need two times to read one cell in a supercell of 16 x 8? 
 
-`addr` has two pins, one bit per pin, which ranges from `00` to `11`, 0 to 3. Thus, it can only read one row one time and read one column next time. 
+`addr` has two pins, one bit per pin, which ranges from `00` to `11`, 0 to 3. Thus, it can only read one row one time and read one column the next time. 
 
 1.3) Output
 
-`data` has 8 pins, one bit per pin. Once a supercell is read, such as supercell(2, 1), the 8 bits in this cell will be transmitted through the 8 pins to the "Memory controller". 
+For an instance, in order to read `(2, 1)`, the *Row Access Strobe* request, `i=2`, is sent to the DRAM chip via `addr` with the two bits of `10(2)`. The whole row of 2 will be moved to the "Internal row buffer". Next, the *Column Access Strobe* request, `j=1`,  is sent to the chip with the two bits of `01(1)`. As a result, the column `1`  in the "Internal row buffer" is selected and output via `data`. It has 8 pins, one bit per pin. Once a supercell is read, such as supercell(2, 1), the 8 bits in this cell will be transmitted through the 8 pins to the "Memory controller".  See Figure 6.4.
 
 1.4) Why does it say that it needs 4 pins if the supercell is a linear array of 16? 
 
