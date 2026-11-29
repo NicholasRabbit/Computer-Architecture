@@ -521,7 +521,7 @@ False. When `x` is 0, the statement is false.
 
 #####   2.4.1 Fractional Binary Numbers  
 
-1. The binary representation of $\frac{1}{10}$ is `0.0001 1001 1[0011]` in which the square brackets([]) means the repetition of specific bits. 
+1. The binary representation of $\frac{1}{10}$ is `0.0001 1001 1[0011]` in which the square brackets([]) means the repetition of specific bits. Do note that it is binary, not the decimal, `0.1=1/10`, in arithmetic. For the binary `0.0001`, it is literally $2^{-4} = {1\over{2^4}} = {1 \over 16}$.
 
 ##### 2.4.2 IEEE Floating-Point Representation
 
@@ -609,7 +609,7 @@ unsigned float_to_point(float f)
 }
 ```
 
-The result is `0x3f 00 00 00`; its bit representation is `0011 1111 0000(6 times)` which can be rearranged as a floating point format `0(s) 0111 1110(exp) 0(23 0s, fraction)`. Apparently, it is a normalised value since the exponent is in the range of $1-255$. The bias is $127$ and `0111 1110` is $126$. Hence the $E=e-bias=126-127=-1$ and the fraction is $1.0$ after adding the implicit $1$. So we can get $V=(-1)^s\times 1.0\times 2^{-1}=0.5$. N.B. The fraction is $0$ NOT $2^{-1}$
+The result is `0x3f 00 00 00`; its bit representation is `0011 1111 0000(6 times of the last 0000)` which can be rearranged as a floating point format `0(s) 0111 1110(exp) 0000 0000 0000 0000 0000 000(fraction, 23 0s, )`. Apparently, it is a normalised value since the exponent is in the range of $1-255$. The bias is $127$ and `0111 1110` is $126$. Hence the $E=e-bias=126-127=-1$ and the fraction is $1.0$ after adding the implicit $1$. So we can get $V=(-1)^s\times 1.0\times 2^{-1}=0.5$. N.B. The fraction is $0$ NOT $2^{-1}$
 
 ### 3. Machine-Level Representation of Programmes
 
