@@ -8,7 +8,7 @@ My notes are written when reading the second edition of Computer Systems: A Prog
 
 [Tips on learning CS 15-213](https://csdiy.wiki/en/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80/CSAPP/#descriptions)
 
-> If you have trouble with Chapter 7 Linking, I recommend reading the book Programmer's Self-Cultivation, subtitled link. load and library. This book can complete our understanding of program linking, and I believe after reading this book you will have a deeper comprehension of program linking, ELF files, and dynamic libraries. It is highly recommended to be read as a supplementary material after reading CSAPP and having a certain understanding of computer systems.
+> If you have trouble with Chapter 7 Linking, I recommend reading the book entitled Programmer's Self-Cultivation, subtitled link. load and library. This book can complete our understanding of program linking, and I believe after reading this book you will have a deeper comprehension of program linking, ELF files, and dynamic libraries. It is highly recommended to be read as a supplementary material after reading CSAPP and having a certain understanding of computer systems.
 
 ### Chapter 1. Tour of Computer Systems
 
@@ -2465,7 +2465,7 @@ RAM(Random-Access Memory) is categorised as Static RAM and Dynamic RAM. The form
 
 (1) Milliseconds ($10^{-3}$) versus Nanoseconds ($10^{-9}$)
 
-Note that any leakage of current may cause a DRAM cell to lose charge within a time period of around 10 to 1000 milliseconds. However, a CPU operates with clock cycles measured with nanoseconds so that the retention, 10 to 1000 milliseconds,  is enough. Besides, the DRAM is periodically refreshed and can be corrected if some bits are incorrect. 
+Note that any leakage of current may cause a DRAM cell to lose charge within a time period of around 10 to 1000 milliseconds. However, a CPU operates with clock cycles measured with nanoseconds ($10^{-9}$) so that the retention, 10 to 1000 milliseconds,  is enough. Besides, the DRAM is periodically refreshed and can be corrected if some bits are incorrect. 
 
 ###### Conventional DRAMs
 
